@@ -1,28 +1,33 @@
 package Infinite.ICS.Entity;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
+@Table(name ="Customer")
 public class CustomerEntity {
 
-        private Long id;
-        private String name;
-        private double balance;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @JsonPropertyOrder
+    private Long id;
 
-        public CustomerEntity(Long id, String name, double balance) {
-            this.id = id;
-            this.name = name;
-            this.balance = balance;
-        }
+    @Column(name = "Customer_Name")
+    private String CustomerName;
 
-        public Long getId() {
-            return id;
-        }
+    @Column(name = "Branch")
+    private String branch;
 
-        public String getName() {
-            return name;
-        }
+    @Column(name = "Balance")
+    private double balance;
 
-        public double getBalance() {
-            return balance;
-        }
-    }
-
+    @Column(name = "Account_Number")
+    private long accountNumber;
+}

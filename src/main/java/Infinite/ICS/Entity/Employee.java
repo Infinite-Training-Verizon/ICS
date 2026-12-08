@@ -1,5 +1,6 @@
 package Infinite.ICS.Entity;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -15,6 +16,7 @@ public class Employee {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @JsonPropertyOrder
     private  long id;
 
     @Column(name = "first_name")
@@ -30,5 +32,6 @@ public class Employee {
     private String department;
 
     @Column(name = "salary")
-    private double salary;
+    private Double salary;
+
 }
