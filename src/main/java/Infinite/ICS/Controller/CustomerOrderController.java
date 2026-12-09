@@ -1,7 +1,9 @@
-package Controller;
-import Services.CustomerOrderService;
+package Infinite.ICS.Controller;
+import Infinite.ICS.ResponseDTO.*;
+import Infinite.ICS.Services.CustomerOrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,31 +19,25 @@ import java.util.List;
 public class CustomerOrderController {
      @Autowired
     private final CustomerOrderService service;
-
     public CustomerOrderController(CustomerOrderService service) {
         this.service = service;
     }
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public CustomerOrderService.CustomerResponse createCustomer(@RequestBody CustomerRequest request) {
-        return service.createCustomer(request.name());
+    @PostMapping("CreatingCustomer")
+    public ResponseEntity<CustomerResponse> createCustomer(@RequestBody CustomerRequest request) {
+        return new ResponseEntity<>(service.createCustomer(request), HttpStatus.CREATED);
     }
 
     @PostMapping("/{customerId}/orders")
     @ResponseStatus(HttpStatus.CREATED)
-    public CustomerOrderService.OrderResponse createOrder(
-            @PathVariable("customerId") Long customerId,
-            @RequestBody OrderRequest request) {
-        return service.createOrder(customerId, request.itemName());
+    public OrderResponse createOrder(@PathVariable("customerId") Long customerId, @RequestBody OrderRequest request) {
+        return service.createOrder(customerId, request);
     }
 
     @GetMapping("/{customerId}/orders")
-    public List<CustomerOrderService.OrderResponse> getOrders(
-            @PathVariable("customerId") Long customerId) {
+    @ResponseStatus(HttpStatus.OK)
+    public List<OrderResponse> getOrders(@PathVariable("customerId") Long customerId) {
         return service.getOrdersForCustomer(customerId);
     }
 
-    public record CustomerRequest(String name) {}
-    public record OrderRequest(String itemName) {}
 }

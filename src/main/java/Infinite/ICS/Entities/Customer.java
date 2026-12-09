@@ -1,10 +1,11 @@
-package Entities;
+package Infinite.ICS.Entities;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,9 +20,17 @@ public class Customer {
 
     private String name;
 
+    private String email;
+
     @OneToMany(mappedBy = "customer")
     private List<CustomerOrder> orders = new ArrayList<>();
 
+
+
+    public Customer(String name, String email) {
+        this.name = name;
+        this.email = email;
+    }
     protected Customer() {
     }
 
@@ -35,6 +44,10 @@ public class Customer {
 
     public String getName() {
         return name;
+    }
+
+    public String getEmail() {
+        return email;
     }
 
     public List<CustomerOrder> getOrders() {
