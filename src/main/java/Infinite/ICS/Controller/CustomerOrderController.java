@@ -28,10 +28,11 @@ public class CustomerOrderController {
         return new ResponseEntity<>(service.createCustomer(request), HttpStatus.CREATED);
     }
 
-    @PostMapping("/{customerId}/orders")
+    @PostMapping("/orders")
     @ResponseStatus(HttpStatus.CREATED)
-    public OrderResponse createOrder(@PathVariable("customerId") Long customerId, @RequestBody OrderRequest request) {
-        return service.createOrder(customerId, request);
+    public String createOrder(@RequestBody OrderRequest request) {
+         service.createOrder(request);
+         return "Order created " + request.getItemName();
     }
 
     @GetMapping("/{customerId}/orders")

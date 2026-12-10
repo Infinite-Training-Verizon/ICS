@@ -32,15 +32,15 @@ public class CustomerOrderService {
         return new CustomerResponse(savedCustomer.getId(), savedCustomer.getName(),savedCustomer.getEmail());
     }
 
-    public OrderResponse createOrder(Long customerId, OrderRequest request) {
-        Customer customer = customerRepository.findById(customerId)
+    public String createOrder(OrderRequest request) {
+        Customer customer = customerRepository.findById(request.getCustomerId())
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Customer not found: " + customerId));
+                        HttpStatus.NOT_FOUND, "Customer not found: " + request.getCustomerId()));
 
         CustomerOrder order = new CustomerOrder(request.getItemName(), customer);
         CustomerOrder savedOrder = orderRepository.save(order);
 
-        return new OrderResponse(savedOrder.getId(), savedOrder.getItemName());
+        return "success";
     }
 
     public List<OrderResponse> getOrdersForCustomer(Long customerId) {

@@ -7,6 +7,7 @@ import lombok.*;
 @Setter
 @NoArgsConstructor
 public class OrderRequest{
+    private Long customerId;
     private String itemName;
 
 }
